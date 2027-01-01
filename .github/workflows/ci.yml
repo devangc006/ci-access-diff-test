@@ -5,8 +5,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    container:
-      image: fedora-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo ok
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm install
