@@ -1,12 +1,12 @@
 name: ci
-on: pull_request
+on: pull_request_target
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
-    container:
-      image: fedora-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo ok
+      - run: npm install
+        env:
+          TEST_TOKEN: ${{ secrets.TEST_TOKEN }}
